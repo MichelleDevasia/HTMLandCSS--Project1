@@ -1,0 +1,192 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+    color: #264653;
+    min-height: 100vh;
+}
+.classy-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #00796b; /* Deep teal */
+    letter-spacing: 3px;
+    text-shadow: 1px 2px 4px #80cbc4aa;
+    margin-bottom: 8px;
+}
+.classy-header p {
+    font-size: 1.25rem;
+    color: #355c59;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 20px;
+}
+.screen {
+    opacity: 0;
+    transform: translateX(100vw);
+    pointer-events: none;
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.screen.show {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+.screen.hide {
+    opacity: 0;
+    transform: translateX(-100vw);
+    pointer-events: none;
+}
+.card {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 121, 107, 0.15);
+    background: #e0f2f1;
+    margin-bottom: 38px;
+    border: 2px solid #4db6ac;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    color: #264653;
+}
+.card:hover {
+    transform: scale(1.06) translateY(-12px);
+    box-shadow: 0 20px 55px rgba(0, 150, 136, 0.3);
+    border-color: #00796b;
+}
+.card-img-top {
+    border-radius: 20px 20px 0 0;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 4px solid #4db6ac;
+    transition: filter 0.4s ease;
+}
+.card-img-top:hover {
+    filter: brightness(110%);
+}
+.btn-classy {
+    background: linear-gradient(90deg, #00796b 20%, #4db6ac 90%);
+    color: #e0f2f1;
+    border-radius: 28px;
+    padding: 0.7em 2.7em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    border: none;
+    box-shadow: 0 6px 18px #0096888a;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+.btn-classy:hover {
+    background: linear-gradient(90deg, #004d40 20%, #80cbc4 90%);
+    box-shadow: 0 9px 28px #00695ccc;
+    color: #e0f7fa;
+}
+.classy-input {
+    border-radius: 16px !important;
+    border: 2px solid #4db6ac !important;
+    background: #b2dfdb !important;
+    color: #264653 !important;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 12px 20px !important;
+    transition: border-color 0.3s ease;
+}
+.classy-input:focus {
+    outline: none;
+    border-color: #00796b !important;
+    box-shadow: 0 0 12px #009688bb;
+}
+.badge-classy {
+    background: linear-gradient(90deg, #4db6ac 60%, #00796b 100%);
+    color: #e0f2f1;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 8px 18px;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+}
+.timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 35px 0 16px 0;
+    position: relative;
+}
+.timeline-step {
+    display: flex;
+    align-items: center;
+    margin: 18px 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+.timeline-step:hover {
+    color: #004d40;
+}
+.timeline-step i {
+    font-size: 30px;
+    color: #00897b;
+    margin-right: 22px;
+    min-width: 36px;
+    transition: transform 0.3s ease;
+}
+.timeline-step:hover i {
+    transform: scale(1.15);
+    color: #004d40;
+}
+.timeline-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #00796b;
+    letter-spacing: 0.8px;
+}
+.timeline-step-detail {
+    animation: fadeInUpTeal 0.6s ease forwards;
+    background: #e0f7fa;
+    color: #264653;
+    padding: 24px;
+    border-radius: 20px;
+    margin: 8px 0 24px 60px;
+    box-shadow: 0 4px 28px #4db6ac88;
+    border-left: 6px solid #00897b;
+    display: none;
+    font-size: 1.1em;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+}
+@keyframes fadeInUpTeal {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 44px;
+    height: 90%;
+    width: 6px;
+    background: linear-gradient(#4db6ac, #00796b);
+    z-index: 1;
+    border-radius: 16px;
+    opacity: 0.28;
+}
+.classy-timetable-table th, .classy-timetable-table td {
+    font-size: 1.07em !important;
+    text-align: center !important;
+    vertical-align: middle;
+    border-color: #00796b !important;
+    font-weight: 600;
+    color: #225954;
+}
+.thead-classy th {
+    color: #e0f7fa;
+    background: linear-gradient(135deg, #00796b 50%, #4db6ac 100%);
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1.2px;
+}
+a.timetable-recipe-link {
+    color: #00796b !important;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.4s ease;
+}
+a.timetable-recipe-link:hover {
+    color: #004d40 !important;
+}

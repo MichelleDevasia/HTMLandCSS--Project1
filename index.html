@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Classy Recipe Book & Meal Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap, Google Fonts, FontAwesome -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Playfair+Display:700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Main Recipe List Screen -->
+    <div id="screen-main" class="screen show">
+        <header class="text-center py-4 classy-header">
+            <h1>Classy Recipe Book</h1>
+            <p>Discover, plan, and explore gourmet recipes</p>
+            <button class="btn btn-classy mt-2" onclick="gotoScreen('screen-timetable')">
+                <i class="fas fa-calendar-alt"></i> Day Wise Meal Plan
+            </button>
+        </header>
+        <div class="container mb-5 pb-3">
+            <div class="row mb-4">
+                <div class="col-md-4 mb-2">
+                    <input type="text" id="searchBox" class="form-control classy-input" placeholder="Search recipes...">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <select id="categoryFilter" class="form-control classy-input">
+                        <option value="">All Categories</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <select id="difficultyFilter" class="form-control classy-input">
+                        <option value="">All Difficulty</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row" id="recipe-list"></div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Screen -->
+    <div id="screen-detail" class="screen" style="display:none;">
+        <div class="container pb-3 pt-2">
+            <button class="btn btn-classy mb-3" onclick="gotoScreen(lastScreen)">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <div id="recipe-detail"></div>
+        </div>
+    </div>
+
+    <!-- Timetable Screen -->
+    <div id="screen-timetable" class="screen" style="display:none;">
+        <div class="container mb-5 pb-3">
+            <h2 class="text-center mb-4" style="font-family:'Playfair Display';color:#6d44b8">
+                <i class="fas fa-calendar-alt"></i> Day Wise Meal Plan
+            </h2>
+            <button class="btn btn-classy mb-3" onclick="gotoScreen('screen-main')">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </button>
+            <div class="table-responsive">
+                <table class="table table-bordered classy-timetable-table">
+                    <thead class="thead-classy">
+                        <tr>
+                            <th>Day</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetable-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+
+</html>
